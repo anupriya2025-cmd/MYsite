@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seoul Bites — Taste Korea in Every Bite</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&amp;family=Quicksand:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kred: '#E8384F',
+            kpink: '#FFB5C2',
+            kyellow: '#FFE156',
+            kpeach: '#FFECD2',
+            kblue: '#A8D8EA',
+            kdark: '#2D1B33',
+            kcream: '#FFF8F0',
+          },
+          fontFamily: {
+            heading: ['Quicksand', 'Noto Sans KR', 'sans-serif'],
+            body: ['Noto Sans KR', 'Quicksand', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF8F0; }
+    ::-webkit-scrollbar-thumb { background: #FFB5C2; border-radius: 99px; }
+
+    /* Sticker float animation */
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-12px) rotate(3deg); }
+      75% { transform: translateY(6px) rotate(-2deg); }
+    }
+    .sticker-float { animation: stickerFloat 4s ease-in-out infinite; }
+    .sticker-float-delay { animation: stickerFloat 5s ease-in-out 0.8s infinite; }
+    .sticker-float-delay2 { animation: stickerFloat 3.5s ease-in-out 1.5s infinite; }
+
+    /* Fade in up animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.7s ease-out forwards; opacity: 0; }
+    .anim-delay-1 { animation-delay: 0.15s; }
+    .anim-delay-2 { animation-delay: 0.3s; }
+    .anim-delay-3 { animation-delay: 0.45s; }
+    .anim-delay-4 { animation-delay: 0.6s; }
+    .anim-delay-5 { animation-delay: 0.75s; }
+    .anim-delay-6 { animation-delay: 0.9s; }
+
+    /* Wiggle on hover */
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-3deg); }
+      75% { transform: rotate(3deg); }
+    }
+    .hover-wiggle:hover { animation: wiggle 0.4s ease-in-out; }
+
+    /* Pulse glow for CTA */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232, 56, 79, 0.4); }
+      50% { box-shadow: 0 0 20px 8px rgba(232, 56, 79, 0.15); }
+    }
+    .pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+
+    /* Sparkle */
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+    .sparkle { animation: sparkle 2s ease-in-out infinite; }
+
+    /* Product card hover lift */
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(232, 56, 79, 0.15);
+    }
+
+    /* Nav link underline effect */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #E8384F;
+      transition: width 0.3s ease;
+      border-radius: 99px;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Doodle circle */
+    .doodle-circle {
+      border: 3px dashed #FFB5C2;
+      border-radius: 50%;
+      position: absolute;
+      opacity: 0.3;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #E8384F, #FFB5C2, #FFE156);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Category pill active */
+    .cat-pill {
+      transition: all 0.3s ease;
+    }
+    .cat-pill.active-cat {
+      background: #E8384F;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Toast notification */
+    @keyframes slideInRight {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOutRight {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(120%); opacity: 0; }
+    }
+    .toast-in { animation: slideInRight 0.4s ease-out forwards; }
+    .toast-out { animation: slideOutRight 0.4s ease-in forwards; }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track { animation: marquee 20s linear infinite; }
+
+    /* Form input focus */
+    .form-input:focus {
+      outline: none;
+      border-color: #E8384F;
+      box-shadow: 0 0 0 3px rgba(232, 56, 79, 0.15);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body bg-kcream text-kdark overflow-auto">
+  <div id="app-wrapper" class="w-full h-full">
+   <!-- STICKY NAV -->
+   <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background: rgba(255,248,240,0.85); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+     <a href="#home" class="flex items-center gap-2 group"> <span class="text-3xl group-hover:scale-110 transition-transform">🍜</span> <span id="nav-brand" class="font-heading font-black text-xl text-kred tracking-tight">Seoul Bites</span> </a> <!-- Desktop nav -->
+     <div class="hidden md:flex items-center gap-8">
+      <a href="#home" class="nav-link font-heading font-semibold text-sm text-kdark hover:text-kred transition-colors">Home</a> <a href="#about" class="nav-link font-heading font-semibold text-sm text-kdark hover:text-kred transition-colors">About</a> <a href="#products" class="nav-link font-heading font-semibold text-sm text-kdark hover:text-kred transition-colors">Snacks</a> <a href="#contact" class="nav-link font-heading font-semibold text-sm text-kdark hover:text-kred transition-colors">Contact</a> <button id="cart-btn" class="relative bg-kred text-white rounded-full px-4 py-2 font-heading font-bold text-sm hover:bg-opacity-90 transition-all hover-wiggle flex items-center gap-1"> <i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Cart <span id="cart-count" class="absolute -top-1 -right-1 bg-kyellow text-kdark text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span> </button>
+     </div><!-- Mobile hamburger --> <button id="mobile-menu-btn" class="md:hidden text-kdark p-2"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div><!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-kcream border-t border-kpink/30 px-6 pb-4">
+     <a href="#home" class="block py-3 font-heading font-semibold text-kdark hover:text-kred border-b border-kpink/20 mobile-nav-link">Home</a> <a href="#about" class="block py-3 font-heading font-semibold text-kdark hover:text-kred border-b border-kpink/20 mobile-nav-link">About</a> <a href="#products" class="block py-3 font-heading font-semibold text-kdark hover:text-kred border-b border-kpink/20 mobile-nav-link">Snacks</a> <a href="#contact" class="block py-3 font-heading font-semibold text-kdark hover:text-kred mobile-nav-link">Contact</a>
+    </div><!-- Nav shadow line -->
+    <div class="h-[2px] bg-gradient-to-r from-kpink via-kred to-kyellow opacity-60"></div>
+   </nav><!-- TOAST CONTAINER -->
+   <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2"></div><!-- ======================== HERO SECTION ======================== -->
+   <section id="home" class="relative w-full overflow-hidden pt-20" style="background: linear-gradient(160deg, #FFF8F0 0%, #FFECD2 30%, #FFB5C2 70%, #E8384F 100%);">
+    <!-- Decorative doodles -->
+    <div class="doodle-circle w-24 h-24 top-24 left-8 sticker-float hidden sm:block"></div>
+    <div class="doodle-circle w-16 h-16 top-40 right-12 sticker-float-delay hidden sm:block"></div>
+    <div class="doodle-circle w-32 h-32 bottom-12 left-1/4 sticker-float-delay2 hidden md:block"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 flex flex-col md:flex-row items-center gap-8 md:gap-12 relative">
+     <!-- Text side -->
+     <div class="flex-1 text-center md:text-left z-10">
+      <div class="animate-fade-in">
+       <span class="inline-block bg-white/60 backdrop-blur-sm text-kred font-heading font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4 border border-kpink/40"> ✨ #1 Korean Snack Store </span>
+      </div>
+      <h1 id="hero-tagline" class="animate-fade-in anim-delay-1 font-heading font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight text-kdark mb-4">Taste Korea in<br>
+        Every Bite 🇰🇷</h1>
+      <p id="hero-subtitle" class="animate-fade-in anim-delay-2 font-body text-base sm:text-lg text-kdark/70 max-w-md mx-auto md:mx-0 mb-8">Premium Korean snacks, ramen &amp; drinks delivered straight from Seoul to your doorstep. Annyeong, deliciousness!</p>
+      <div class="animate-fade-in anim-delay-3 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+       <a href="#products" class="pulse-glow inline-flex items-center justify-center gap-2 bg-kred text-white font-heading font-bold px-8 py-3.5 rounded-full text-base hover:bg-kred/90 transition-all hover:scale-105"> <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Shop Now </a> <a href="#about" class="inline-flex items-center justify-center gap-2 bg-white/60 backdrop-blur-sm text-kdark font-heading font-bold px-8 py-3.5 rounded-full text-base border border-kpink/40 hover:bg-white/80 transition-all"> Our Story <i data-lucide="arrow-right" style="width:16px;height:16px;"></i> </a>
+      </div><!-- Trust badges -->
+      <div class="animate-fade-in anim-delay-4 mt-8 flex items-center gap-6 justify-center md:justify-start text-xs text-kdark/50 font-heading">
+       <span class="flex items-center gap-1"><i data-lucide="truck" style="width:14px;height:14px;"></i> Free Shipping $40+</span> <span class="flex items-center gap-1"><i data-lucide="star" style="width:14px;height:14px;"></i> 4.9★ Rated</span> <span class="flex items-center gap-1"><i data-lucide="package" style="width:14px;height:14px;"></i> 500+ Snacks</span>
+      </div>
+     </div><!-- Visual side - snack emojis arrangement -->
+     <div class="flex-1 relative flex items-center justify-center min-h-[280px] md:min-h-[400px]">
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96">
+       <!-- Central circle -->
+       <div class="absolute inset-0 bg-white/30 backdrop-blur-md rounded-full border-4 border-dashed border-white/50"></div><!-- Floating snack emojis --> <span class="absolute text-5xl sm:text-6xl sticker-float" style="top:5%;left:50%;transform:translateX(-50%);">🍜</span> <span class="absolute text-4xl sm:text-5xl sticker-float-delay" style="top:25%;right:0%;">🌶️</span> <span class="absolute text-4xl sm:text-5xl sticker-float-delay2" style="bottom:25%;right:5%;">🍡</span> <span class="absolute text-5xl sm:text-6xl sticker-float" style="bottom:5%;left:45%;transform:translateX(-50%);">🧋</span> <span class="absolute text-4xl sm:text-5xl sticker-float-delay" style="bottom:25%;left:0%;">🍪</span> <span class="absolute text-4xl sm:text-5xl sticker-float-delay2" style="top:25%;left:5%;">🍘</span> <!-- Center text -->
+       <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center">
+         <span class="text-6xl sm:text-7xl">😋</span>
+         <p class="font-heading font-black text-white text-sm mt-2 drop-shadow-md">SEOUL BITES</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Wave divider -->
+    <svg viewbox="0 0 1440 100" class="w-full block" preserveaspectratio="none" style="margin-bottom:-2px;">
+     <path fill="#FFF8F0" d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,70 1440,60 L1440,100 L0,100 Z" />
+    </svg>
+   </section><!-- MARQUEE BANNER -->
+   <div class="w-full bg-kyellow/40 py-2.5 overflow-hidden">
+    <div class="marquee-track flex whitespace-nowrap" style="width: max-content;">
+     <span class="inline-block px-6 font-heading font-bold text-sm text-kdark/70">🍜 Shin Ramyun &nbsp;&nbsp;•&nbsp;&nbsp; 🌶️ Buldak Fire Noodles &nbsp;&nbsp;•&nbsp;&nbsp; 🍡 Tteokbokki Snacks &nbsp;&nbsp;•&nbsp;&nbsp; 🧋 Banana Milk &nbsp;&nbsp;•&nbsp;&nbsp; 🍘 Honey Butter Chips &nbsp;&nbsp;•&nbsp;&nbsp; 🍪 Choco Pie &nbsp;&nbsp;•&nbsp;&nbsp; 🥤 Soju Gummy &nbsp;&nbsp;•&nbsp;&nbsp; 🍬 Melona Bars &nbsp;&nbsp;•&nbsp;&nbsp;</span> <span class="inline-block px-6 font-heading font-bold text-sm text-kdark/70">🍜 Shin Ramyun &nbsp;&nbsp;•&nbsp;&nbsp; 🌶️ Buldak Fire Noodles &nbsp;&nbsp;•&nbsp;&nbsp; 🍡 Tteokbokki Snacks &nbsp;&nbsp;•&nbsp;&nbsp; 🧋 Banana Milk &nbsp;&nbsp;•&nbsp;&nbsp; 🍘 Honey Butter Chips &nbsp;&nbsp;•&nbsp;&nbsp; 🍪 Choco Pie &nbsp;&nbsp;•&nbsp;&nbsp; 🥤 Soju Gummy &nbsp;&nbsp;•&nbsp;&nbsp; 🍬 Melona Bars &nbsp;&nbsp;•&nbsp;&nbsp;</span>
+    </div>
+   </div><!-- ======================== ABOUT SECTION ======================== -->
+   <section id="about" class="w-full bg-kcream py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+     <div class="text-center mb-12">
+      <span class="inline-block bg-kpink/20 text-kred font-heading font-bold text-xs px-3 py-1 rounded-full mb-3">우리 이야기</span>
+      <h2 id="about-title" class="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-kdark mb-4">Our Story</h2>
+      <div class="w-16 h-1 bg-kred rounded-full mx-auto"></div>
+     </div>
+     <div class="flex flex-col md:flex-row gap-10 items-center">
+      <!-- Visual side -->
+      <div class="flex-1 relative">
+       <div class="relative bg-gradient-to-br from-kpink/30 to-kpeach rounded-3xl p-8 sm:p-10 border border-kpink/30">
+        <div class="grid grid-cols-2 gap-4">
+         <div class="bg-white/70 rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+          <span class="text-4xl block mb-2">🏪</span>
+          <p class="font-heading font-bold text-sm text-kdark">Korean<br>
+            Convenience</p>
+         </div>
+         <div class="bg-white/70 rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+          <span class="text-4xl block mb-2">✈️</span>
+          <p class="font-heading font-bold text-sm text-kdark">Direct from<br>
+            Seoul</p>
+         </div>
+         <div class="bg-white/70 rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+          <span class="text-4xl block mb-2">⚡</span>
+          <p class="font-heading font-bold text-sm text-kdark">Fast<br>
+            Delivery</p>
+         </div>
+         <div class="bg-white/70 rounded-2xl p-6 text-center hover:scale-105 transition-transform">
+          <span class="text-4xl block mb-2">💖</span>
+          <p class="font-heading font-bold text-sm text-kdark">Made with<br>
+            Love</p>
+         </div>
+        </div><!-- Decorative --> <span class="absolute -top-4 -right-4 text-3xl sticker-float">⭐</span> <span class="absolute -bottom-3 -left-3 text-2xl sticker-float-delay">🌸</span>
+       </div>
+      </div><!-- Text side -->
+      <div class="flex-1">
+       <p id="about-text" class="text-base sm:text-lg text-kdark/70 leading-relaxed mb-6">Born from a love of Korean street food culture and late-night convenience store runs, Seoul Bites brings the most authentic, trending, and mouth-watering Korean snacks directly to your doorstep. Every box is curated with care — from spicy fire noodles to the sweetest honey butter chips.</p>
+       <div class="space-y-4 mb-8">
+        <div class="flex items-start gap-3">
+         <span class="flex-shrink-0 w-8 h-8 bg-kred/10 rounded-full flex items-center justify-center text-kred"><i data-lucide="check-circle" style="width:18px;height:18px;"></i></span>
+         <div>
+          <p class="font-heading font-bold text-sm text-kdark">100% Authentic</p>
+          <p class="text-xs text-kdark/50">Sourced directly from Korean manufacturers</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <span class="flex-shrink-0 w-8 h-8 bg-kred/10 rounded-full flex items-center justify-center text-kred"><i data-lucide="check-circle" style="width:18px;height:18px;"></i></span>
+         <div>
+          <p class="font-heading font-bold text-sm text-kdark">Curated Monthly Boxes</p>
+          <p class="text-xs text-kdark/50">New trending snacks every month</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <span class="flex-shrink-0 w-8 h-8 bg-kred/10 rounded-full flex items-center justify-center text-kred"><i data-lucide="check-circle" style="width:18px;height:18px;"></i></span>
+         <div>
+          <p class="font-heading font-bold text-sm text-kdark">Lightning-Fast Shipping</p>
+          <p class="text-xs text-kdark/50">3-5 business days nationwide</p>
+         </div>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="text-center">
+         <p class="font-heading font-black text-2xl text-kred">50K+</p>
+         <p class="text-xs text-kdark/50 font-heading">Happy Snackers</p>
+        </div>
+        <div class="w-px h-10 bg-kpink/40"></div>
+        <div class="text-center">
+         <p class="font-heading font-black text-2xl text-kred">500+</p>
+         <p class="text-xs text-kdark/50 font-heading">Products</p>
+        </div>
+        <div class="w-px h-10 bg-kpink/40"></div>
+        <div class="text-center">
+         <p class="font-heading font-black text-2xl text-kred">4.9★</p>
+         <p class="text-xs text-kdark/50 font-heading">Average Rating</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ======================== PRODUCTS SECTION ======================== -->
+   <section id="products" class="w-full py-16 md:py-24" style="background: linear-gradient(180deg, #FFF8F0 0%, #FFECD2 100%);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+     <div class="text-center mb-10">
+      <span class="inline-block bg-kred/10 text-kred font-heading font-bold text-xs px-3 py-1 rounded-full mb-3">맛있는 간식</span>
+      <h2 id="products-title" class="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-kdark mb-4">Our Snacks</h2>
+      <div class="w-16 h-1 bg-kred rounded-full mx-auto mb-6"></div>
+     </div><!-- Category pills -->
+     <div class="flex flex-wrap justify-center gap-2 mb-10" id="category-pills">
+      <button class="cat-pill active-cat font-heading font-bold text-sm px-5 py-2 rounded-full bg-white border border-kpink/30" data-cat="all">All ✨</button> <button class="cat-pill font-heading font-bold text-sm px-5 py-2 rounded-full bg-white border border-kpink/30 text-kdark hover:border-kred/50" data-cat="ramen">Ramen 🍜</button> <button class="cat-pill font-heading font-bold text-sm px-5 py-2 rounded-full bg-white border border-kpink/30 text-kdark hover:border-kred/50" data-cat="spicy">Spicy 🌶️</button> <button class="cat-pill font-heading font-bold text-sm px-5 py-2 rounded-full bg-white border border-kpink/30 text-kdark hover:border-kred/50" data-cat="sweet">Sweet 🍪</button> <button class="cat-pill font-heading font-bold text-sm px-5 py-2 rounded-full bg-white border border-kpink/30 text-kdark hover:border-kred/50" data-cat="drinks">Drinks 🧋</button>
+     </div><!-- Products grid -->
+     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Products inserted by JS -->
+     </div>
+    </div>
+   </section><!-- ======================== BESTSELLERS BANNER ======================== -->
+   <section class="w-full bg-kred py-12 md:py-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-4 left-8 text-6xl">
+      🍜
+     </div>
+     <div class="absolute bottom-4 right-12 text-5xl">
+      🌶️
+     </div>
+     <div class="absolute top-1/2 left-1/2 text-7xl -translate-x-1/2 -translate-y-1/2">
+      🔥
+     </div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+     <h3 class="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-white mb-3">🔥 This Month's Best Seller</h3>
+     <p class="text-white/80 font-body text-base sm:text-lg mb-6">Buldak 2x Spicy Fire Noodles — Can you handle the heat?</p><a href="#products" class="inline-flex items-center gap-2 bg-white text-kred font-heading font-bold px-8 py-3 rounded-full hover:bg-kyellow transition-all hover:scale-105"> Grab Yours Now <i data-lucide="flame" style="width:18px;height:18px;"></i> </a>
+    </div>
+   </section><!-- ======================== CONTACT SECTION ======================== -->
+   <section id="contact" class="w-full bg-kcream py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+     <div class="text-center mb-12">
+      <span class="inline-block bg-kblue/30 text-kdark font-heading font-bold text-xs px-3 py-1 rounded-full mb-3">연락하기</span>
+      <h2 id="contact-title" class="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-kdark mb-4">Say Annyeong! 👋</h2>
+      <div class="w-16 h-1 bg-kred rounded-full mx-auto"></div>
+     </div>
+     <div class="flex flex-col md:flex-row gap-10 max-w-5xl mx-auto">
+      <!-- Contact form -->
+      <div class="flex-1">
+       <form id="contact-form" class="bg-white rounded-3xl p-6 sm:p-8 border border-kpink/20 shadow-sm">
+        <div class="mb-5">
+         <label for="contact-name" class="block font-heading font-bold text-sm text-kdark mb-1.5">Name</label> <input type="text" id="contact-name" placeholder="Your name" class="form-input w-full bg-kcream border border-kpink/30 rounded-xl px-4 py-3 font-body text-sm text-kdark placeholder-kdark/30 transition-all">
+        </div>
+        <div class="mb-5">
+         <label for="contact-email" class="block font-heading font-bold text-sm text-kdark mb-1.5">Email</label> <input type="email" id="contact-email" placeholder="hello@example.com" class="form-input w-full bg-kcream border border-kpink/30 rounded-xl px-4 py-3 font-body text-sm text-kdark placeholder-kdark/30 transition-all">
+        </div>
+        <div class="mb-5">
+         <label for="contact-message" class="block font-heading font-bold text-sm text-kdark mb-1.5">Message</label> <textarea id="contact-message" rows="4" placeholder="Tell us what you love about Korean snacks..." class="form-input w-full bg-kcream border border-kpink/30 rounded-xl px-4 py-3 font-body text-sm text-kdark placeholder-kdark/30 transition-all resize-none"></textarea>
+        </div><button type="submit" class="w-full bg-kred text-white font-heading font-bold py-3.5 rounded-xl hover:bg-kred/90 transition-all flex items-center justify-center gap-2 hover:scale-[1.02]"> <i data-lucide="send" style="width:16px;height:16px;"></i> Send Message </button>
+        <div id="form-success" class="hidden mt-4 text-center bg-green-50 text-green-700 font-heading font-bold text-sm py-3 rounded-xl border border-green-200">
+         ✅ Message sent! We'll get back to you soon.
+        </div>
+       </form>
+      </div><!-- Contact info -->
+      <div class="flex-1 flex flex-col gap-5">
+       <!-- Delivery info card -->
+       <div class="bg-gradient-to-br from-kpink/20 to-kblue/20 rounded-3xl p-6 border border-kpink/20">
+        <h3 class="font-heading font-bold text-lg text-kdark mb-4 flex items-center gap-2"><i data-lucide="truck" style="width:20px;height:20px;" class="text-kred"></i> Delivery Info</h3>
+        <div class="space-y-3 text-sm text-kdark/70">
+         <p class="flex items-start gap-2"><span class="text-kred">•</span> Free shipping on orders over $40</p>
+         <p class="flex items-start gap-2"><span class="text-kred">•</span> 3-5 business days nationwide</p>
+         <p class="flex items-start gap-2"><span class="text-kred">•</span> Express delivery available (1-2 days)</p>
+         <p class="flex items-start gap-2"><span class="text-kred">•</span> International shipping to 30+ countries</p>
+        </div>
+       </div><!-- Social links -->
+       <div class="bg-white rounded-3xl p-6 border border-kpink/20">
+        <h3 class="font-heading font-bold text-lg text-kdark mb-4 flex items-center gap-2"><i data-lucide="heart" style="width:20px;height:20px;" class="text-kred"></i> Follow Us</h3>
+        <div class="grid grid-cols-2 gap-3">
+         <a href="#" onclick="event.preventDefault();" class="flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl px-4 py-3 font-heading font-bold text-sm hover:scale-105 transition-transform"> <i data-lucide="instagram" style="width:18px;height:18px;"></i> Instagram </a> <a href="#" onclick="event.preventDefault();" class="flex items-center gap-2 bg-kdark text-white rounded-xl px-4 py-3 font-heading font-bold text-sm hover:scale-105 transition-transform"> <i data-lucide="twitter" style="width:18px;height:18px;"></i> Twitter </a> <a href="#" onclick="event.preventDefault();" class="flex items-center gap-2 bg-red-500 text-white rounded-xl px-4 py-3 font-heading font-bold text-sm hover:scale-105 transition-transform"> <i data-lucide="youtube" style="width:18px;height:18px;"></i> YouTube </a> <a href="#" onclick="event.preventDefault();" class="flex items-center gap-2 bg-kblue text-kdark rounded-xl px-4 py-3 font-heading font-bold text-sm hover:scale-105 transition-transform"> <i data-lucide="mail" style="width:18px;height:18px;"></i> Email </a>
+        </div>
+       </div><!-- Location -->
+       <div class="bg-kyellow/20 rounded-3xl p-6 border border-kyellow/30">
+        <div class="flex items-center gap-3">
+         <span class="text-3xl">📍</span>
+         <div>
+          <p class="font-heading font-bold text-sm text-kdark">Seoul Bites HQ</p>
+          <p class="text-xs text-kdark/50">Gangnam-gu, Seoul, South Korea 🇰🇷</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ======================== FOOTER ======================== -->
+   <footer class="w-full bg-kdark text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+     <div class="flex flex-col md:flex-row gap-10 mb-10">
+      <!-- Brand -->
+      <div class="flex-1">
+       <div class="flex items-center gap-2 mb-3">
+        <span class="text-3xl">🍜</span> <span class="font-heading font-black text-xl text-kpink">Seoul Bites</span>
+       </div>
+       <p class="text-white/50 text-sm leading-relaxed max-w-xs">Bringing the best of Korean snack culture to your doorstep. One bite at a time. 🇰🇷</p>
+      </div><!-- Quick links -->
+      <div>
+       <h4 class="font-heading font-bold text-sm text-kpink mb-3">Quick Links</h4>
+       <div class="space-y-2">
+        <a href="#home" class="block text-white/50 text-sm hover:text-kpink transition-colors">Home</a> <a href="#about" class="block text-white/50 text-sm hover:text-kpink transition-colors">About</a> <a href="#products" class="block text-white/50 text-sm hover:text-kpink transition-colors">Snacks</a> <a href="#contact" class="block text-white/50 text-sm hover:text-kpink transition-colors">Contact</a>
+       </div>
+      </div><!-- Categories -->
+      <div>
+       <h4 class="font-heading font-bold text-sm text-kpink mb-3">Categories</h4>
+       <div class="space-y-2">
+        <p class="text-white/50 text-sm">🍜 Ramen &amp; Noodles</p>
+        <p class="text-white/50 text-sm">🌶️ Spicy Snacks</p>
+        <p class="text-white/50 text-sm">🍪 Sweet Treats</p>
+        <p class="text-white/50 text-sm">🧋 Drinks</p>
+       </div>
+      </div><!-- Newsletter -->
+      <div>
+       <h4 class="font-heading font-bold text-sm text-kpink mb-3">Stay Updated</h4>
+       <p class="text-white/50 text-xs mb-3">Get the latest snack drops &amp; deals</p>
+       <form id="newsletter-form" class="flex gap-2">
+        <label for="newsletter-email" class="sr-only">Email for newsletter</label> <input type="email" id="newsletter-email" placeholder="your@email.com" class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 flex-1 focus:outline-none focus:border-kpink"> <button type="submit" class="bg-kred text-white font-heading font-bold text-sm px-4 py-2 rounded-lg hover:bg-kred/80 transition-colors">Go</button>
+       </form>
+      </div>
+     </div>
+     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p id="footer-text" class="text-white/30 text-xs font-heading">© 2024 Seoul Bites. All rights reserved. Made with 💖 in Seoul.</p>
+      <div class="flex items-center gap-4">
+       <a href="#" onclick="event.preventDefault();" class="text-white/30 hover:text-kpink transition-colors"><i data-lucide="instagram" style="width:16px;height:16px;"></i></a> <a href="#" onclick="event.preventDefault();" class="text-white/30 hover:text-kpink transition-colors"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a> <a href="#" onclick="event.preventDefault();" class="text-white/30 hover:text-kpink transition-colors"><i data-lucide="youtube" style="width:16px;height:16px;"></i></a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div><!-- end app-wrapper -->
+  <script>
+    // ==================== PRODUCTS DATA ====================
+    const products = [
+      { id: 1, name: "Shin Ramyun", cat: "ramen", price: 3.99, emoji: "🍜", image: "https://images.unsplash.com/photo-1612874742237-6526221fcf10?w=300&h=300&fit=crop", desc: "Korea's #1 spicy noodle soup", tag: "Bestseller", spice: 3 },
+      { id: 2, name: "Buldak 2x Spicy", cat: "spicy", price: 4.49, emoji: "🔥", image: "https://images.unsplash.com/photo-1626082927389-6cd097cfd330?w=300&h=300&fit=crop", desc: "Only for the brave! Extreme heat", tag: "Hot", spice: 5 },
+      { id: 3, name: "Honey Butter Chips", cat: "sweet", price: 5.99, emoji: "🍘", image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd67fdb?w=300&h=300&fit=crop", desc: "Sweet & savory addiction", tag: "Trending", spice: 0 },
+      { id: 4, name: "Banana Milk", cat: "drinks", price: 2.99, emoji: "🧋", image: "https://images.unsplash.com/photo-1577788268796-6434d94f6a6f?w=300&h=300&fit=crop", desc: "Classic Korean banana flavour", tag: "Classic", spice: 0 },
+      { id: 5, name: "Jin Ramyun Mild", cat: "ramen", price: 3.49, emoji: "🍜", image: "https://images.unsplash.com/photo-1612874742237-6526221fcf10?w=300&h=300&fit=crop", desc: "Rich beef broth, less spice", tag: "", spice: 1 },
+      { id: 6, name: "Tteokbokki Snack", cat: "spicy", price: 4.29, emoji: "🍡", image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd67fdb?w=300&h=300&fit=crop", desc: "Crispy rice cake chip bites", tag: "New", spice: 3 },
+      { id: 7, name: "Choco Pie", cat: "sweet", price: 3.99, emoji: "🍪", image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd67fdb?w=300&h=300&fit=crop", desc: "Soft marshmallow chocolate cake", tag: "Classic", spice: 0 },
+      { id: 8, name: "Milkis Peach", cat: "drinks", price: 1.99, emoji: "🥤", image: "https://images.unsplash.com/photo-1577788268796-6434d94f6a6f?w=300&h=300&fit=crop", desc: "Creamy carbonated peach soda", tag: "", spice: 0 },
+    ];
+
+    let cart = [];
+    let currentCat = "all";
+
+    // ==================== RENDER PRODUCTS ====================
+    function renderProducts(cat) {
+      const grid = document.getElementById('products-grid');
+      const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+      grid.innerHTML = '';
+
+      filtered.forEach((p, i) => {
+        const spiceHtml = p.spice > 0 ? `<span class="text-xs">${'🌶️'.repeat(p.spice)}</span>` : '';
+        const tagHtml = p.tag ? `<span class="absolute top-3 right-3 bg-kred text-white font-heading font-bold text-[10px] px-2 py-0.5 rounded-full">${p.tag}</span>` : '';
+        const bgColors = ['from-kpink/20 to-kpeach/30', 'from-kblue/20 to-kpink/10', 'from-kyellow/20 to-kpeach/20', 'from-kpeach/30 to-kpink/20'];
+
+        const card = document.createElement('div');
+        card.className = `product-card animate-fade-in anim-delay-${(i % 4) + 1}`;
+        card.innerHTML = `
+          <div class="relative bg-white rounded-2xl overflow-hidden border border-kpink/20 h-full flex flex-col">
+            ${tagHtml}
+            <div class="bg-gradient-to-br ${bgColors[i % 4]} p-6 flex items-center justify-center h-40 overflow-hidden">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover rounded-lg hover-wiggle" onerror="console.error('Image failed:', this.src); this.style.display='none'; this.parentElement.innerHTML='<span class=text-5xl>${p.emoji}</span>'">
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-1">
+                <h3 class="font-heading font-bold text-sm text-kdark">${p.name}</h3>
+                <span class="font-heading font-black text-kred text-sm whitespace-nowrap">$${p.price.toFixed(2)}</span>
+              </div>
+              <p class="text-xs text-kdark/50 mb-1 flex-1">${p.desc}</p>
+              ${spiceHtml}
+              <button onclick="addToCart(${p.id})" class="mt-3 w-full bg-kdark text-white font-heading font-bold text-xs py-2.5 rounded-xl hover:bg-kred transition-all flex items-center justify-center gap-1.5 hover:scale-[1.03]">
+                <i data-lucide="plus" style="width:14px;height:14px;"></i>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // ==================== CART LOGIC ====================
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartCount();
+      showToast(`${product.emoji} ${product.name} added!`);
+    }
+
+    function updateCartCount() {
+      const total = cart.reduce((s, c) => s + c.qty, 0);
+      const el = document.getElementById('cart-count');
+      if (total > 0) {
+        el.textContent = total;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    // ==================== TOAST ====================
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-in bg-kdark text-white font-heading font-bold text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2';
+      toast.innerHTML = `<span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.remove('toast-in');
+        toast.classList.add('toast-out');
+        setTimeout(() => toast.remove(), 400);
+      }, 2000);
+    }
+
+    // ==================== CATEGORY FILTER ====================
+    document.getElementById('category-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active-cat'));
+      btn.classList.add('active-cat');
+      renderProducts(currentCat);
+    });
+
+    // ==================== MOBILE MENU ====================
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // ==================== CONTACT FORM ====================
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      if (!name || !email || !message) {
+        showToast('Please fill in all fields 📝');
+        return;
+      }
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('form-success').classList.add('hidden');
+      }, 4000);
+    });
+
+    // ==================== NEWSLETTER ====================
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim();
+      if (!email) return;
+      showToast('Subscribed! Welcome to the fam 💌');
+      e.target.reset();
+    });
+
+    // ==================== NAV SCROLL EFFECT ====================
+    let lastScroll = 0;
+    const nav = document.getElementById('main-nav');
+    document.getElementById('app-wrapper').addEventListener('scroll', function() {
+      const scrollTop = this.scrollTop;
+      if (scrollTop > 60) {
+        nav.style.boxShadow = '0 2px 20px rgba(232,56,79,0.1)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    // ==================== INTERSECTION OBSERVER FOR ANIMATIONS ====================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate-fade-in').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+
+    // ==================== ELEMENT SDK ====================
+    const defaultConfig = {
+      hero_tagline: 'Taste Korea in Every Bite 🇰🇷',
+      hero_subtitle: 'Premium Korean snacks, ramen & drinks delivered straight from Seoul to your doorstep. Annyeong, deliciousness!',
+      about_title: 'Our Story',
+      about_text: 'Born from a love of Korean street food culture and late-night convenience store runs, Seoul Bites brings the most authentic, trending, and mouth-watering Korean snacks directly to your doorstep. Every box is curated with care — from spicy fire noodles to the sweetest honey butter chips.',
+      products_title: 'Our Snacks',
+      contact_title: 'Say Annyeong! 👋',
+      footer_text: '© 2024 Seoul Bites. All rights reserved. Made with 💖 in Seoul.',
+      background_color: '#FFF8F0',
+      surface_color: '#FFFFFF',
+      text_color: '#2D1B33',
+      primary_action_color: '#E8384F',
+      secondary_action_color: '#FFB5C2',
+      font_family: 'Quicksand',
+      font_size: 16,
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      const font = c.font_family || defaultConfig.font_family;
+      const baseSize = c.font_size || defaultConfig.font_size;
+
+      // Text content
+      document.getElementById('hero-tagline').innerHTML = (c.hero_tagline || defaultConfig.hero_tagline).replace(/\n/g, '<br>');
+      document.getElementById('hero-subtitle').textContent = c.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('about-title').textContent = c.about_title || defaultConfig.about_title;
+      document.getElementById('about-text').textContent = c.about_text || defaultConfig.about_text;
+      document.getElementById('products-title').textContent = c.products_title || defaultConfig.products_title;
+      document.getElementById('contact-title').textContent = c.contact_title || defaultConfig.contact_title;
+      document.getElementById('footer-text').textContent = c.footer_text || defaultConfig.footer_text;
+
+      // Colors
+      document.body.style.backgroundColor = c.background_color;
+      document.querySelectorAll('.bg-kcream').forEach(el => el.style.backgroundColor = c.background_color);
+
+      // Apply surface color to cards
+      document.querySelectorAll('.bg-white, form.bg-white').forEach(el => {
+        if (!el.closest('footer') && !el.classList.contains('cat-pill')) {
+          el.style.backgroundColor = c.surface_color;
+        }
+      });
+
+      // Text color
+      document.querySelectorAll('h1, h2, h3, p.font-heading').forEach(el => {
+        if (el.closest('footer') || el.closest('.bg-kred')) return;
+        el.style.color = c.text_color;
+      });
+
+      // Primary action
+      document.querySelectorAll('.bg-kred').forEach(el => {
+        if (el.closest('footer') && el.tagName !== 'BUTTON') return;
+        el.style.backgroundColor = c.primary_action_color;
+      });
+      document.querySelectorAll('.text-kred').forEach(el => {
+        el.style.color = c.primary_action_color;
+      });
+
+      // Secondary action / accent
+      document.querySelectorAll('.border-kpink\\/20, .border-kpink\\/30, .border-kpink\\/40').forEach(el => {
+        el.style.borderColor = c.secondary_action_color + '40';
+      });
+
+      // Font
+      const fontStack = `${font}, Noto Sans KR, sans-serif`;
+      document.querySelectorAll('.font-heading').forEach(el => el.style.fontFamily = fontStack);
+      document.querySelectorAll('h1, h2, h3').forEach(el => el.style.fontFamily = fontStack);
+
+      // Font size scaling
+      document.querySelectorAll('h1').forEach(el => el.style.fontSize = '');
+      document.getElementById('hero-tagline').style.fontSize = `${baseSize * 3}px`;
+      document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${baseSize * 2.2}px`);
+      document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${baseSize * 1.3}px`);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+            { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          },
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['about_text', config.about_text || defaultConfig.about_text],
+          ['products_title', config.products_title || defaultConfig.products_title],
+          ['contact_title', config.contact_title || defaultConfig.contact_title],
+          ['footer_text', config.footer_text || defaultConfig.footer_text],
+        ]),
+      });
+    }
+
+    // ==================== INIT ====================
+    renderProducts('all');
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9df40d3bc70259ca',t:'MTc3NDAwMjczMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
